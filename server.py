@@ -37,7 +37,7 @@ def health():
 
 
 @app.route("/api/evaluate", methods=["POST"])
-def evaluate():
+def evaluate_site():
     """
     Evaluate lender readiness
 
