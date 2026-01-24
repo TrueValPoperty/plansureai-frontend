@@ -27,7 +27,7 @@ from engine.models import (
 )
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/api/*": {"origins": ["https://plansureai-frontend.vercel.app", "https://financeready.co", "http://localhost:5173"]}})
 
 
 @app.route("/health", methods=["GET"])
