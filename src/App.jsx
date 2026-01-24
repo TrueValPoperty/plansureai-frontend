@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 // Main App Component
-export default function PlanSureAIApp() {
+export default function FinanceReadyApp() {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     // Site details
@@ -148,8 +148,8 @@ export default function PlanSureAIApp() {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">PlanSureAI</h1>
-          <p className="text-xl text-gray-600">Are you lender-ready?</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">FinanceReady</h1>
+          <p className="text-xl text-gray-600">Are you finance-ready?</p>
           <p className="text-sm text-gray-500 mt-2">Find out in 10 minutes</p>
         </div>
 
