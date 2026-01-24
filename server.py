@@ -10,7 +10,7 @@ import os
 # Add engine path (assumes backend is sibling to engine repo)
 sys.path.append(os.path.join(os.path.dirname(__file__), "../plansureai-lender-readiness"))
 
-from engine import evaluate_to_dict
+from engine.evaluator import evaluate
 from engine.models import (
     SiteInput,
     SiteDetails,
@@ -104,7 +104,7 @@ def evaluate():
                 400,
             )
 
-        result = evaluate_to_dict(site_input)
+        result = evaluate(site_input)
         return jsonify(result)
 
     except Exception as exc:
