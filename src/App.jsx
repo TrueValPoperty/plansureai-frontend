@@ -122,7 +122,7 @@ export default function PlanSureAIApp() {
         },
       };
 
-      const response = await fetch('/api/evaluate', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/evaluate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
