@@ -13,11 +13,11 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "../plansureai-lender-re
 from engine.evaluator import evaluate
 from engine.models import (
     SiteInput,
-    SiteDetails,
-    PlanningDetails,
-    LandDetails,
-    TechnicalDetails,
-    FinancialDetails,
+    Site,
+    Planning,
+    Land,
+    Technical,
+    Financial,
     PlanningStatus,
     AccessRights,
     ContaminationRisk,
@@ -55,8 +55,8 @@ def evaluate():
 
         try:
             site_input = SiteInput(
-                site=SiteDetails(**data["site"]),
-                planning=PlanningDetails(
+                site=Site(**data["site"]),
+                planning=Planning(
                     status=PlanningStatus(data["planning"]["status"]),
                     reference=data["planning"].get("reference"),
                     conditions=data["planning"].get("conditions", []),
@@ -69,7 +69,7 @@ def evaluate():
                     ),
                     section_106=data["planning"].get("section_106", "none"),
                 ),
-                land=LandDetails(
+                land=Land(
                     ownership_confirmed=data["land"]["ownership_confirmed"],
                     title_number=data["land"].get("title_number"),
                     access_rights=AccessRights(data["land"]["access_rights"]),
@@ -79,7 +79,7 @@ def evaluate():
                     remediation_plan=data["land"].get("remediation_plan", False),
                     flood_mitigation=data["land"].get("flood_mitigation", False),
                 ),
-                technical=TechnicalDetails(
+                technical=Technical(
                     cost_plan_exists=data["technical"]["cost_plan_exists"],
                     cost_plan_professional=data["technical"].get("cost_plan_professional"),
                     drawings_set=DrawingsSet(data["technical"]["drawings_set"]),
@@ -87,7 +87,7 @@ def evaluate():
                     cost_plan_age_months=data["technical"].get("cost_plan_age_months"),
                     drawings_complete=data["technical"].get("drawings_complete", False),
                 ),
-                financial=FinancialDetails(
+                financial=Financial(
                     budget_total=float(data["financial"]["budget_total"]),
                     equity_available=float(data["financial"]["equity_available"]),
                     income_verified=data["financial"]["income_verified"],
