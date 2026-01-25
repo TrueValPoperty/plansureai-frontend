@@ -128,16 +128,27 @@ export default function FinanceReadyApp() {
         body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
+      const hasValidationErrors = Array.isArray(data.errors) && data.errors.length > 0;
 
-      if (data.error) {
-        setError(data.message || 'Evaluation failed');
+      if (!response.ok || data.error) {
+        setError({
+          title: hasValidationErrors ? 'Validation Error' : 'Evaluation Error',
+          message: data.message || data.error || 'Evaluation failed',
+          details: hasValidationErrors ? data.errors : [],
+        });
+        setStep(7);
       } else {
         setResult(data);
         setStep(7); // Move to results page
       }
     } catch (err) {
-      setError('Failed to connect to evaluation service: ' + err.message);
+      setError({
+        title: 'Connection Error',
+        message: 'Failed to connect to evaluation service: ' + err.message,
+        details: [],
+      });
+      setStep(7);
     } finally {
       setLoading(false);
     }
@@ -189,7 +200,13 @@ export default function FinanceReadyApp() {
           {step === 4 && <TechnicalStep formData={formData} updateField={updateField} />}
           {step === 5 && <FinancialStep formData={formData} updateField={updateField} />}
           {step === 6 && <ReviewStep formData={formData} />}
-          {step === 7 && <ResultsStep result={result} error={error} />}
+          {step === 7 && (
+            <ResultsStep
+              result={result}
+              error={error}
+              onFixErrors={() => setStep(6)}
+            />
+          )}
 
           {/* Navigation */}
           {step < 7 && (
@@ -885,19 +902,58 @@ function Item({ label, value }) {
 }
 
 // Step 7: Results
-function ResultsStep({ result, error }) {
+function ResultsStep({ result, error, onFixErrors }) {
   if (error) {
+    const normalizedError =
+      typeof error === 'string'
+        ? { title: 'Evaluation Error', message: error, details: [] }
+        : error;
+    const details = Array.isArray(normalizedError.details) ? normalizedError.details : [];
+    const formatFieldLabel = field =>
+      field
+        ? field
+            .replace(/\./g, ' ')
+            .replace(/_/g, ' ')
+            .replace(/\b\w/g, char => char.toUpperCase())
+        : null;
+
     return (
       <div className="text-center py-12">
         <div className="text-red-600 text-6xl mb-4">⚠️</div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Evaluation Error</h2>
-        <p className="text-gray-600 mb-6">{error}</p>
-        <button
-          onClick={() => window.location.reload()}
-          className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-        >
-          Start Over
-        </button>
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          {normalizedError.title || 'Evaluation Error'}
+        </h2>
+        <p className="text-gray-600 mb-6">{normalizedError.message}</p>
+        {details.length > 0 && (
+          <div className="max-w-xl mx-auto text-left bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+            <p className="font-semibold text-red-800 mb-2">Please fix these issues:</p>
+            <ul className="list-disc list-inside text-red-700 space-y-1">
+              {details.map((detail, idx) => {
+                const label = formatFieldLabel(detail.field);
+                const message = detail.message || 'Invalid value';
+                return (
+                  <li key={`${detail.field || 'error'}-${idx}`}>
+                    {label ? `${label}: ${message}` : message}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+        <div className="flex items-center justify-center gap-4">
+          <button
+            onClick={onFixErrors}
+            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          >
+            Fix and Resubmit
+          </button>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-6 py-2 bg-gray-200 text-gray-900 rounded-lg hover:bg-gray-300"
+          >
+            Start Over
+          </button>
+        </div>
       </div>
     );
   }
