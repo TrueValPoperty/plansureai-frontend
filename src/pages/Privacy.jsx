@@ -14,7 +14,7 @@ export default function Privacy() {
         We do not share your data with third parties without your consent.
       </p>
       <p className="text-gray-600">
-        Questions? Email: <a href="mailto:william@plansureai.com" className="text-blue-600">william@plansureai.com</a>
+        Questions? Email: <a href="mailto:plansureai@gmail.com" className="text-blue-600">plansureai@gmail.com</a>
       </p>
     </div>
   );

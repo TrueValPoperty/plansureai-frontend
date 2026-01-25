@@ -14,7 +14,7 @@ export default function Terms() {
         By using this service, you acknowledge that assessments are not financial advice and should not be relied upon as a guarantee of lending approval.
       </p>
       <p className="text-gray-600">
-        For questions: <a href="mailto:william@plansureai.com" className="text-blue-600">william@plansureai.com</a>
+        For questions: <a href="mailto:plansureai@gmail.com" className="text-blue-600">plansureai@gmail.com</a>
       </p>
     </div>
   );

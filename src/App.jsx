@@ -163,15 +163,14 @@ export default function FinanceReadyApp() {
           <div className="flex items-center justify-between">
             <div className="text-2xl font-bold text-gray-900">FinanceReady</div>
             <nav className="flex gap-6 text-sm">
-              <a href="#about" className="text-gray-600 hover:text-gray-900">About</a>
-              <a href="mailto:william@plansureai.com" className="text-gray-600 hover:text-gray-900">Contact</a>
+              <a href="mailto:plansureai@gmail.com" className="text-gray-600 hover:text-gray-900">Contact</a>
             </nav>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-blue-50 to-white py-12" id="about">
+      <div className="bg-gradient-to-br from-blue-50 to-white py-12">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Know if you're finance-ready in 10 minutes
@@ -283,7 +282,7 @@ export default function FinanceReadyApp() {
             <div className="flex gap-6">
               <Link to="/terms" className="hover:text-gray-900">Terms</Link>
               <Link to="/privacy" className="hover:text-gray-900">Privacy</Link>
-              <a href="mailto:william@plansureai.com" className="hover:text-gray-900">Contact</a>
+              <a href="mailto:plansureai@gmail.com" className="hover:text-gray-900">Contact</a>
             </div>
           </div>
         </div>
