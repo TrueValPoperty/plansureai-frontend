@@ -1019,10 +1019,15 @@ function ResultsStep({ result, error, onFixErrors }) {
       </div>
 
       {/* Blocking Items */}
-      {result.blocking_items && result.blocking_items.length > 0 && (
-        <div className="space-y-4">
+      {result.blocking_items && result.blocking_items.length > 0 && (() => {
+        const freeLimit = 2;
+        const visibleItems = result.blocking_items.slice(0, freeLimit);
+        const hiddenCount = Math.max(result.blocking_items.length - freeLimit, 0);
+
+        return (
+          <div className="space-y-4">
           <h3 className="text-xl font-bold text-gray-900">What You Need to Fix:</h3>
-          {result.blocking_items.map((item, idx) => (
+          {visibleItems.map((item, idx) => (
             <div key={idx} className="border border-gray-200 rounded-lg p-4 bg-white">
               <div className="flex items-start justify-between mb-2">
                 <h4 className="font-semibold text-gray-900">{item.issue}</h4>
@@ -1045,8 +1050,34 @@ function ResultsStep({ result, error, onFixErrors }) {
               </div>
             </div>
           ))}
+          {hiddenCount > 0 && (
+            <div className="border border-amber-200 bg-amber-50 rounded-lg p-4">
+              <p className="text-sm font-semibold text-amber-900 mb-3">
+                🔒 {hiddenCount} more critical items hidden
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button className="px-4 py-2 bg-gray-900 text-white rounded-lg font-semibold hover:bg-black">
+                  Unlock Full Report - £99
+                </button>
+                <button className="px-4 py-2 bg-white text-gray-900 border border-gray-300 rounded-lg font-semibold hover:bg-gray-50">
+                  Talk to a Broker
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      )}
+        );
+      })()}
+
+      <div className="mt-8 border border-blue-200 bg-blue-50 rounded-lg p-5">
+        <h3 className="text-lg font-bold text-blue-900 mb-2">Need Help Getting Finance-Ready?</h3>
+        <p className="text-sm text-blue-800 mb-4">
+          Connect with a specialist development finance broker.
+        </p>
+        <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">
+          Get Introduced - Free
+        </button>
+      </div>
 
       {/* Data Gaps */}
       {result.data_gaps && result.data_gaps.length > 0 && (
