@@ -273,6 +273,20 @@ export default function FinanceReadyApp() {
           )}
         </div>
       </div>
+
+      {/* Footer */}
+      <footer className="bg-gray-50 border-t border-gray-200 mt-12">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="flex items-center justify-between text-sm text-gray-600">
+            <div>© 2026 FinanceReady | Built for UK property developers</div>
+            <div className="flex gap-6">
+              <a href="/terms" className="hover:text-gray-900">Terms</a>
+              <a href="/privacy" className="hover:text-gray-900">Privacy</a>
+              <a href="mailto:william@plansureai.com" className="hover:text-gray-900">Contact</a>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
