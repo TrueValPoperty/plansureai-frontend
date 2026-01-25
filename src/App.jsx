@@ -155,14 +155,47 @@ export default function FinanceReadyApp() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
-      <div className="max-w-3xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">FinanceReady</h1>
-          <p className="text-xl text-gray-600">Are you finance-ready?</p>
-          <p className="text-sm text-gray-500 mt-2">Find out in 10 minutes</p>
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="text-2xl font-bold text-gray-900">FinanceReady</div>
+            <nav className="flex gap-6 text-sm">
+              <a href="#about" className="text-gray-600 hover:text-gray-900">About</a>
+              <a href="mailto:william@plansureai.com" className="text-gray-600 hover:text-gray-900">Contact</a>
+            </nav>
+          </div>
         </div>
+      </header>
+
+      {/* Hero Section */}
+      <div className="bg-gradient-to-br from-blue-50 to-white py-12">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Know if you're finance-ready in 10 minutes
+          </h1>
+          <p className="text-lg text-gray-600 mb-6">
+            Get an instant assessment before approaching lenders
+          </p>
+          <div className="flex items-center justify-center gap-8 text-sm text-gray-700">
+            <div className="flex items-center gap-2">
+              <span className="text-green-600">✓</span>
+              <span>Instant verdict</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-green-600">✓</span>
+              <span>Clear action plan</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-green-600">✓</span>
+              <span>Free to try</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-3xl mx-auto py-8 px-4">
 
         {/* Progress Bar */}
         {step < 7 && (
