@@ -278,7 +278,7 @@ export default function FinanceReadyApp() {
       <footer className="bg-gray-50 border-t border-gray-200 mt-12">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between text-sm text-gray-600">
-            <div>© 2026 FinanceReady | Built for UK property developers</div>
+            <div>© 2026 PlanSureAI | Built for UK property developers</div>
             <div className="flex gap-6">
               <Link to="/terms" className="hover:text-gray-900">Terms</Link>
               <Link to="/privacy" className="hover:text-gray-900">Privacy</Link>
