@@ -907,6 +907,12 @@ function ResultsStep({ result, error, onFixErrors }) {
     const normalizedError =
       typeof error === 'string'
         ? { title: 'Evaluation Error', message: error, details: [] }
+        : error?.error
+        ? {
+            title: 'Validation Error',
+            message: error.error.message || error.message || 'Evaluation failed',
+            details: error.error.details || error.details || error.errors || [],
+          }
         : error?.message
         ? {
             title: error.error || 'Evaluation Error',
