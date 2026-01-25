@@ -907,6 +907,12 @@ function ResultsStep({ result, error, onFixErrors }) {
     const normalizedError =
       typeof error === 'string'
         ? { title: 'Evaluation Error', message: error, details: [] }
+        : error?.message
+        ? {
+            title: error.error || 'Evaluation Error',
+            message: error.message,
+            details: error.errors || [],
+          }
         : error;
     const details = Array.isArray(normalizedError.details) ? normalizedError.details : [];
     const formatFieldLabel = field =>
@@ -930,7 +936,10 @@ function ResultsStep({ result, error, onFixErrors }) {
             <ul className="list-disc list-inside text-red-700 space-y-1">
               {details.map((detail, idx) => {
                 const label = formatFieldLabel(detail.field);
-                const message = detail.message || 'Invalid value';
+                const message =
+                  typeof detail.message === 'string'
+                    ? detail.message
+                    : detail.message?.message || 'Invalid value';
                 return (
                   <li key={`${detail.field || 'error'}-${idx}`}>
                     {label ? `${label}: ${message}` : message}
