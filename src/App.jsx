@@ -911,7 +911,7 @@ function ResultsStep({ result, error, onFixErrors }) {
         ? {
             title: error.error || 'Evaluation Error',
             message: error.message,
-            details: error.errors || [],
+            details: error.errors || error.details || [],
           }
         : error;
     const details = Array.isArray(normalizedError.details) ? normalizedError.details : [];
