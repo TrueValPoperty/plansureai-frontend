@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 // Main App Component
 export default function FinanceReadyApp() {
@@ -170,7 +171,7 @@ export default function FinanceReadyApp() {
       </header>
 
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-blue-50 to-white py-12">
+      <div className="bg-gradient-to-br from-blue-50 to-white py-12" id="about">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Know if you're finance-ready in 10 minutes
@@ -280,8 +281,8 @@ export default function FinanceReadyApp() {
           <div className="flex items-center justify-between text-sm text-gray-600">
             <div>© 2026 FinanceReady | Built for UK property developers</div>
             <div className="flex gap-6">
-              <a href="/terms" className="hover:text-gray-900">Terms</a>
-              <a href="/privacy" className="hover:text-gray-900">Privacy</a>
+              <Link to="/terms" className="hover:text-gray-900">Terms</Link>
+              <Link to="/privacy" className="hover:text-gray-900">Privacy</Link>
               <a href="mailto:william@plansureai.com" className="hover:text-gray-900">Contact</a>
             </div>
           </div>
